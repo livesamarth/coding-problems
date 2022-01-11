@@ -36,7 +36,7 @@ class Solution {
             }
             
             result.add(arr[list.peek()]);
-            int[] res = result.parallelStream().mapToInt(i -> i).toArray();
+            int[] res = result.stream().mapToInt(i -> i).toArray();
             return res;
             
         } else {
