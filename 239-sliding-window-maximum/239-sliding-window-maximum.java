@@ -1,7 +1,6 @@
 class Solution {
     public int[] maxSlidingWindow(int[] arr, int k) {
         ArrayList<Integer> result = new ArrayList<>();
-        
         Deque<Integer> list = new LinkedList<>();
         
         // check array length 
@@ -9,7 +8,7 @@ class Solution {
             
             //check array length greater than window
             if(arr.length < k)
-                return new int[]{};
+                return arr;
             
             for(int i = 0; i < k; i++) {
                 //remove all lesser indexes
@@ -37,14 +36,11 @@ class Solution {
             }
             
             result.add(arr[list.peek()]);
-            int[] res = new int[result.size()];
-            for(int j = 0; j < result.size(); j++) {
-                res[j] = result.get(j);
-            }
+            int[] res = result.stream().mapToInt(i -> i).toArray();
             return res;
             
         } else {
-            return new int[]{};
+            return arr;
         }
     }
 }
