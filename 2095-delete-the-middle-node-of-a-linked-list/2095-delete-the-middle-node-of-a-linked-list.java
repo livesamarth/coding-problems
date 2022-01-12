@@ -22,6 +22,8 @@ class Solution {
                 break;
             }
         }
+        
+        // edge case: when only one element in linkedlist
         if(slow == head)
             return null;
         
