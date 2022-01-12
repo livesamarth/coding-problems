@@ -11,7 +11,7 @@
  */
 public class Solution {
     public boolean hasCycle(ListNode head) {
-//         Approach 1
+           // Approach 1: Using Set
 //         Set<ListNode> set = new HashSet<>();
         
 //         while(head != null) {
@@ -23,6 +23,7 @@ public class Solution {
         
 //         return false;
         
+        // Approach 2: Using Floyd's Cycle Detection Algorithm
         ListNode fast = head;
         ListNode slow = head;
         
