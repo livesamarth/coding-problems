@@ -54,6 +54,7 @@ class Solution {
         ListNode current1 = head;
         ListNode current2 = reverse(slow);
         
+        // check both LL for dissimilarities
         while(current1 != null && current2 != null) {
             if(current1.val != current2.val)
                 return false;
