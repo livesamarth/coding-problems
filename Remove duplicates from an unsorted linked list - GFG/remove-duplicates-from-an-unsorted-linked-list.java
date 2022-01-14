@@ -117,6 +117,7 @@ class Solution
         //     }
         // }
         
+        // Approach 2: Single iteration using current as prev and current.next as current
         set.add(current.data);
         
         while(current.next != null) {
