@@ -91,25 +91,39 @@ class Solution
     //Function to remove duplicates from unsorted linked list.
     public Node removeDuplicates(Node head) 
     {
+        if(head == null || head.next == null)
+            return head;
+            
         HashSet<Integer> set = new HashSet<>();
-        
         Node current = head;
         
-        while(current != null) {
-            if(set.contains(current.data)) {
-                current.data = Integer.MIN_VALUE;
-            } else {
-                set.add(current.data);
-            }
-            current = current.next;
-        }
+        // Approach 1: iterating through array twice
+        // while(current != null) {
+        //     if(set.contains(current.data)) {
+        //         current.data = Integer.MIN_VALUE;
+        //     } else {
+        //         set.add(current.data);
+        //     }
+        //     current = current.next;
+        // }
         
-        current = head;
+        // current = head;
         
-        while(current != null && current.next != null) {
-            if(current.next.data == Integer.MIN_VALUE) {
+        // while(current != null && current.next != null) {
+        //     if(current.next.data == Integer.MIN_VALUE) {
+        //         current.next = current.next.next;
+        //     } else {
+        //         current = current.next;
+        //     }
+        // }
+        
+        set.add(current.data);
+        
+        while(current.next != null) {
+            if(set.contains(current.next.data)) {
                 current.next = current.next.next;
             } else {
+                set.add(current.next.data);
                 current = current.next;
             }
         }
