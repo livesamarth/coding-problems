@@ -1,24 +1,37 @@
 class MinStack {
-    int min = Integer.MAX_VALUE;
-    Stack<Integer> stack = new Stack<Integer>();
-    public void push(int x) {
-        if(x <= min){          
-            stack.push(min);
-            min=x;
-        }
-        stack.push(x);
-    }
+    // ArrayList<Integer> list;
+    // Stack<Integer> stack;
+    // int top;
+    Stack<Integer> mainStack;
+    Stack<Integer> minStack;
 
+    public MinStack() {
+        // list = new ArrayList<>();
+        // top = -1;
+        // stack = new Stack<>();
+        mainStack = new Stack<>();
+        minStack = new Stack<>();
+    }
+    
+    public void push(int val) {
+        mainStack.push(val);
+        if(!minStack.isEmpty() && minStack.peek() < val)
+            minStack.push(minStack.peek());
+        else
+            minStack.push(val);
+    }
+    
     public void pop() {
-        if(stack.pop() == min) min=stack.pop();
+        minStack.pop();
+        mainStack.pop();
     }
-
+    
     public int top() {
-        return stack.peek();
+        return mainStack.peek();
     }
-
+    
     public int getMin() {
-        return min;
+        return minStack.peek();
     }
 }
 
