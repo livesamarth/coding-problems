@@ -68,8 +68,7 @@ class GfG {
         }
         
         for(int i = 0; i < size - k; i++) {
-            int ele = q.poll();
-            q.add(ele);
+            q.add(q.poll());
         }
         
         return q;
