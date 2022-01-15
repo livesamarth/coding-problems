@@ -1,14 +1,9 @@
 class MinStack {
-    // ArrayList<Integer> list;
-    // Stack<Integer> stack;
-    // int top;
+    // Approach 1: Using another stack to hold min for each element in main stack
     Stack<Integer> mainStack;
     Stack<Integer> minStack;
 
     public MinStack() {
-        // list = new ArrayList<>();
-        // top = -1;
-        // stack = new Stack<>();
         mainStack = new Stack<>();
         minStack = new Stack<>();
     }
