@@ -49,6 +49,7 @@ class Solution {
                 dfsTraversal.add(v);
                 isVisited[v] = true;
             }
+            
             ArrayList<Integer> edges = adj.get(v);
             for(int i = edges.size() - 1; i >= 0; i--) {
                 int n = edges.get(i);
