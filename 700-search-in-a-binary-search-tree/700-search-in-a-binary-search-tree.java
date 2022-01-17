@@ -19,6 +19,7 @@ class Solution {
             return root;
         
         TreeNode current = root;
+        
         while(current != null) 
         if(current.val == val) 
             return current;
