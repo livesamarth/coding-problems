@@ -20,13 +20,13 @@ class Solution {
         
         TreeNode current = root;
         while(current != null) 
-        if(current.val == val) {
+        if(current.val == val) 
             return current;
-        } else if(current.val > val) {
+        else if(current.val > val) 
             current = current.left;
-        } else {
+        else 
             current = current.right;
-        }
+
         
         return null;
     }
