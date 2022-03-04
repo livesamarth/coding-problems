@@ -50,7 +50,7 @@ class Solution
     }
     
     private boolean checkBipartite(int node, int[] color, ArrayList<ArrayList<Integer>> adj) {
-        return bfs(node, color, adj);
+        return dfs(node, color, adj);
     }
     
     private boolean bfs(int node, int[] color, ArrayList<ArrayList<Integer>> adj) {
@@ -69,6 +69,25 @@ class Solution
                 } else if(color[neighbour] == color[node]) {
                     return false;
                 }
+            }
+        }
+        
+        return true;
+    }
+    
+    private boolean dfs(int node, int[] color, ArrayList<ArrayList<Integer>> adj) {
+        // Since initial node is not color, color it. 
+        // This case will only run for first node of each component.
+        if(color[node] == 0) 
+            color[node] = 1;
+            
+        for(Integer neighbour : adj.get(node)) {
+            if(color[neighbour] == 0) {
+                color[neighbour] = color[node] * -1;
+                if(!dfs(neighbour, color, adj))
+                    return false;
+            } else if(color[neighbour] == color[node]) {
+                return false;
             }
         }
         
