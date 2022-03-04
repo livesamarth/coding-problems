@@ -48,7 +48,8 @@ class Solution {
     }
     
     private boolean isCyclic(int node, boolean[] isVisited, ArrayList<ArrayList<Integer>> adj) {
-        return dfs(node, -1, isVisited, adj);
+        final int noParent = -1;
+        return bfs(node, noParent, isVisited, adj);
     }
     
     private boolean dfs(int node, int parent, boolean[] isVisited, ArrayList<ArrayList<Integer>> adj) {
@@ -59,6 +60,39 @@ class Solution {
                 if(dfs(neighbour, node, isVisited, adj)) return true;
             } else if(neighbour != parent) {
                 return true;
+            }
+        }
+        
+        return false;
+    }
+    
+    class Pair {
+        int node; 
+        int parent;
+        Pair(int node, int parent) {
+            this.node = node;
+            this.parent = parent;
+        }
+    }
+    
+    private boolean bfs(int node, int parent, boolean[] isVisited, ArrayList<ArrayList<Integer>> adj) {
+        Queue<Pair> q = new LinkedList<>();
+        
+        q.add(new Pair(node, parent));
+        isVisited[node] = true;
+        
+        while(!q.isEmpty()) {
+            node = q.peek().node;
+            parent = q.peek().parent;
+            q.remove();
+            
+            for(Integer neighbour : adj.get(node)) {
+                if(!isVisited[neighbour]) {
+                    q.add(new Pair(neighbour, node));
+                    isVisited[neighbour] = true;
+                } else if(neighbour != parent) {
+                    return true;
+                }
             }
         }
         
