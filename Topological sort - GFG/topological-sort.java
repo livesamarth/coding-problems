@@ -120,7 +120,7 @@ class Solution
             topoSort[index++] = node;
             
             for(Integer neighbour : adj.get(node)) {
-                // 
+                // reduce indegree for all neighbours by 1 and if becomes zero, add to Q
                 indegree[neighbour]--;
                 if(indegree[neighbour] == 0) {
                     q.add(neighbour);
