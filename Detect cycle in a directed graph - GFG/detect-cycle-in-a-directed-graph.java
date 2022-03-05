@@ -33,24 +33,24 @@ class DriverClass {
 class Solution {
     // Function to detect cycle in a directed graph.
     public boolean isCyclic(int V, ArrayList<ArrayList<Integer>> adj) {
+        
+        return checkCycleBFS(V, adj);
+    }
+    
+    private boolean checkCycleDFS(int V, ArrayList<ArrayList<Integer>> adj) {
+        boolean[] recursionStack = new boolean[V];
         boolean[] isVisited = new boolean[V];
         
         for(int i = 0; i < V; i++) {
             if(!isVisited[i])
-                if(checkCycle(i, isVisited, adj)) 
+                if(dfsCycle(i, isVisited, recursionStack, adj)) 
                     return true;
         }
-        
+         
         return false;
     }
     
-    private boolean checkCycle(int node, boolean[] isVisited, ArrayList<ArrayList<Integer>> adj) {
-        boolean[] recursionStack = new boolean[isVisited.length];
-        
-        return dfsCycle(node, isVisited, recursionStack, adj);
-    }
-    
-    public boolean dfsCycle(int node, boolean[] isVisited, boolean[] recursionStack, ArrayList<ArrayList<Integer>> adj) {
+    private boolean dfsCycle(int node, boolean[] isVisited, boolean[] recursionStack, ArrayList<ArrayList<Integer>> adj) {
         isVisited[node] = true;
         // before checking if children are cyclic push vertex to recursionStack 
         // so if any backedge is there could be caught in recursion
@@ -68,5 +68,36 @@ class Solution {
         recursionStack[node] = false;
         
         return false;
+    }
+    
+    private boolean checkCycleBFS(int V, ArrayList<ArrayList<Integer>> adj) {
+        int[] indegree = new int[V];
+        
+        for(int i = 0; i < V; i++) {
+            for(Integer neighbour : adj.get(i)) 
+                indegree[neighbour]++;
+        }
+        
+        Queue<Integer> q = new LinkedList<>();
+        for(int i = 0; i < V; i++) {
+            if(indegree[i] == 0)
+                q.add(i);
+        }
+        
+        int count = 0;
+        while(!q.isEmpty()) {
+            int node = q.poll();
+            count++;
+            
+            for(Integer neighbour : adj.get(node)) {
+                indegree[neighbour]--;
+                if(indegree[neighbour] == 0) {
+                    q.add(neighbour);
+                }
+            }
+        }
+        
+        // if count == V meaning we found a topo sort and hence it's not cyclic.
+        return !(count == V);
     }
 }
