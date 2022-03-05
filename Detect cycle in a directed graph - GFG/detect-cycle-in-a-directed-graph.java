@@ -34,33 +34,39 @@ class Solution {
     // Function to detect cycle in a directed graph.
     public boolean isCyclic(int V, ArrayList<ArrayList<Integer>> adj) {
         boolean[] isVisited = new boolean[V];
-        boolean[] recursionStack = new boolean[V];
         
         for(int i = 0; i < V; i++) {
-            if(cyclicUtil(i, isVisited, recursionStack, adj)) return true;
+            if(!isVisited[i])
+                if(checkCycle(i, isVisited, adj)) 
+                    return true;
         }
         
         return false;
     }
     
-    public boolean cyclicUtil(int V, boolean[] isVisited, boolean[] recursionStack, ArrayList<ArrayList<Integer>> adj) {
+    private boolean checkCycle(int node, boolean[] isVisited, ArrayList<ArrayList<Integer>> adj) {
+        boolean[] recursionStack = new boolean[isVisited.length];
+        
+        return dfsCycle(node, isVisited, recursionStack, adj);
+    }
+    
+    public boolean dfsCycle(int node, boolean[] isVisited, boolean[] recursionStack, ArrayList<ArrayList<Integer>> adj) {
         // isCyclic only if recursionStack is true
-        if(recursionStack[V]) return true;
+        if(recursionStack[node]) return true;
         
-        if(isVisited[V]) return false;
+        if(isVisited[node]) return false;
         
-        isVisited[V] = true;
+        isVisited[node] = true;
         // before checking if children are cyclic push vertex to recursionStack 
         // so if any backedge is there could be caught in recursion
-        recursionStack[V] = true;
+        recursionStack[node] = true;
         
-        List<Integer> children = adj.get(V);
-        for(Integer i : children) {
-            if(cyclicUtil(i, isVisited, recursionStack, adj)) return true;
+        for(Integer neighbour : adj.get(node)) {
+            if(dfsCycle(neighbour, isVisited, recursionStack, adj)) return true;
         }
         
         // remove vertex from recursionStack
-        recursionStack[V] = false;
+        recursionStack[node] = false;
         
         return false;
     }
