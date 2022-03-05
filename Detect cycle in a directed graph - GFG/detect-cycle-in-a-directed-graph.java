@@ -51,18 +51,17 @@ class Solution {
     }
     
     public boolean dfsCycle(int node, boolean[] isVisited, boolean[] recursionStack, ArrayList<ArrayList<Integer>> adj) {
-        // isCyclic only if recursionStack is true
-        if(recursionStack[node]) return true;
-        
-        if(isVisited[node]) return false;
-        
         isVisited[node] = true;
         // before checking if children are cyclic push vertex to recursionStack 
         // so if any backedge is there could be caught in recursion
         recursionStack[node] = true;
         
         for(Integer neighbour : adj.get(node)) {
-            if(dfsCycle(neighbour, isVisited, recursionStack, adj)) return true;
+            if(!isVisited[neighbour]) {
+                if(dfsCycle(neighbour, isVisited, recursionStack, adj)) return true;
+            } else if(recursionStack[neighbour]) {
+                return true;
+            }
         }
         
         // remove vertex from recursionStack
