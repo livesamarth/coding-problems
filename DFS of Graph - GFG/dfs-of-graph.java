@@ -53,20 +53,13 @@ class Solution {
     }
     
     private void dfs(int source, boolean[] isVisited, ArrayList<Integer> dfsTraversal, ArrayList<ArrayList<Integer>> graph) {
-        Stack<Integer> stack = new Stack<>();
+        isVisited[source] = true;
+        dfsTraversal.add(source);
         
-        stack.push(source);
         
-        while(!stack.isEmpty()) {
-            Integer node = stack.pop();
-            dfsTraversal.add(node);
-            isVisited[node] = true;
-                
-            
-            for(Integer neighbour : graph.get(node)) {
-                if(!isVisited[neighbour]) {
-                    dfs(neighbour, isVisited, dfsTraversal, graph);
-                }
+        for(Integer neighbour : graph.get(source)) {
+            if(!isVisited[neighbour]) {
+                dfs(neighbour, isVisited, dfsTraversal, graph);
             }
         }
     }
