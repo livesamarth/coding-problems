@@ -35,37 +35,38 @@ class GFG {
 class Solution {
     // Function to return Breadth First Traversal of given graph.
     public ArrayList<Integer> bfsOfGraph(int V, ArrayList<ArrayList<Integer>> adj) {
-        // boolean list to mark all the vertices as not visited.
-        boolean visited[] = new boolean[V];
-
-        int s = 0;
-        // initially we mark first vertex as visited(true).
-        visited[s] = true;
-
-        ArrayList<Integer> bfsTraversal = new ArrayList<>();
-
-        // creating a queue for BFS and pushing first vertex in queue.
-        LinkedList<Integer> q = new LinkedList<>();
-        q.add(s);
-
-        while (q.size() != 0) {
-            // adding front element in output list and popping it from queue.
-            s = q.poll();
-            bfsTraversal.add(s);
-
-            // traversing over all the connected components of front element.
-            Iterator<Integer> i = adj.get(s).listIterator();
-            while (i.hasNext()) {
-                int n = i.next();
-                // if they aren't visited, we mark them visited and add to
-                // queue.
-                if (!visited[n]) {
-                    visited[n] = true;
-                    q.add(n);
+        boolean[] isVisited = new boolean[V];
+        ArrayList<Integer> bfsTraversal = new ArrayList<Integer>();
+        
+        // Note: For all components
+        // for(int i = 0; i < V; i++) {
+        //     if(isVisited[i] == false) {
+        //         bfs(i, isVisited, bfsTraversal, adj);
+        //     }
+        // }
+        
+        // Note: For component starting with 0 source
+        bfs(0, isVisited, bfsTraversal, adj);
+        
+        return bfsTraversal;
+    }
+    
+    private void bfs(int source, boolean[] isVisited, ArrayList<Integer> bfsTraversal, ArrayList<ArrayList<Integer>> graph) {
+        Queue<Integer> queue = new LinkedList<>();
+        
+        queue.add(source);
+        isVisited[source] = true;
+        
+        while(!queue.isEmpty()) {
+            Integer node = queue.poll();
+            bfsTraversal.add(node);
+            
+            for(Integer neighbour : graph.get(node)) {
+                if(!isVisited[neighbour]) {
+                    queue.add(neighbour);
+                    isVisited[neighbour] = true;
                 }
             }
         }
-        
-        return bfsTraversal;
     }
 }
