@@ -36,30 +36,38 @@ class GFG {
 class Solution {
     // Function to return a list containing the DFS traversal of the graph.
     public ArrayList<Integer> dfsOfGraph(int V, ArrayList<ArrayList<Integer>> adj) {
-        ArrayList<Integer> dfsTraversal = new ArrayList<>();
         boolean[] isVisited = new boolean[V];
-        Stack<Integer> stack = new Stack<>();
+        ArrayList<Integer> dfsTraversal = new ArrayList<>();
         
-        int v = 0;
-        stack.push(v);
+        // Note: For all components
+        // for(int i = 0; i < V; ++i) {
+        //     if(!isVisited[i]) {
+        //         dfs(i, isVisited, dfsTraversal, adj);
+        //     }
+        // }
         
-        while(!stack.isEmpty()) {
-            v = stack.pop();
-            if(!isVisited[v]) {
-                dfsTraversal.add(v);
-                isVisited[v] = true;
-            }
-            
-            ArrayList<Integer> edges = adj.get(v);
-            for(int i = edges.size() - 1; i >= 0; i--) {
-                int n = edges.get(i);
-                if(!isVisited[n]) {
-                    stack.push(n);
-                }
-            }
-
-        }
+        // Note: For component with 0 source
+        dfs(0, isVisited, dfsTraversal, adj);
         
         return dfsTraversal;
+    }
+    
+    private void dfs(int source, boolean[] isVisited, ArrayList<Integer> dfsTraversal, ArrayList<ArrayList<Integer>> graph) {
+        Stack<Integer> stack = new Stack<>();
+        
+        stack.push(source);
+        
+        while(!stack.isEmpty()) {
+            Integer node = stack.pop();
+            dfsTraversal.add(node);
+            isVisited[node] = true;
+                
+            
+            for(Integer neighbour : graph.get(node)) {
+                if(!isVisited[neighbour]) {
+                    dfs(neighbour, isVisited, dfsTraversal, graph);
+                }
+            }
+        }
     }
 }
