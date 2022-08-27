@@ -26,17 +26,19 @@ class Solution {
         
 //         return result;
         
-        Map<String, List<String>> res = new HashMap<>();
-        for(String s: strs){
-            char[] counts = new char[26]; // max anagram length is 100 chars.
-            for(char c: s.toCharArray())
-                counts[c-'a']++;
-            String schars = new String(counts);
+        Map<String, List<String>> result = new HashMap<>();
+        
+        for(String word: strs){
+            char[] counts = new char[26]; 
             
-            List<String> list = res.getOrDefault(schars, new ArrayList<String>());
-            list.add(s);
-            res.put(schars, list);
+            for(char c: word.toCharArray())
+                counts[c-'a']++;
+            
+            String key = new String(counts);
+            List<String> list = result.getOrDefault(key, new ArrayList<String>());
+            list.add(word);
+            result.put(key, list);
         }
-        return new ArrayList<>(res.values());
+        return new ArrayList<>(result.values());
     }
 }
