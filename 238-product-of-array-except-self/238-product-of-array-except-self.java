@@ -1,19 +1,47 @@
 class Solution {
     public int[] productExceptSelf(int[] nums) {
-        int[] result = new int[nums.length];
+        int[] answer = new int[nums.length];
+        int runningMultiplication = 1;
+        int zeroCount = 0;
         
-        int temp = 1;
-        for(int i = 0; i < nums.length; i++) {
-            result[i] = temp;
-            temp *= nums[i];
+        for(int element : nums) {
+            if(element == 0) {
+                zeroCount++;
+                continue;
+            }
+            runningMultiplication *= element;
         }
         
-        temp = 1;
-        for(int i = nums.length - 1; i >= 0; i--) {
-            result[i] *= temp;
-            temp *= nums[i];
+        if(zeroCount > 1) {
+            return answer;
+        }   
+        else if(zeroCount == 1) {
+            for(int i = 0; i < nums.length; i++) {
+                if(nums[i] == 0) {
+                    answer[i] = runningMultiplication;
+                }
+            }   
+        } else {
+            for(int i = 0; i < nums.length; i++) {
+                answer[i] = runningMultiplication / nums[i];
+            }
         }
         
-        return result;
+        return answer;
+    }
+    
+    
+    private int divide(int dividend, int divisor) {
+        if(divisor == 0) {
+            return dividend;
+        }
+        
+        int answer = 0;
+        while(dividend > 0) {
+            answer++;
+            dividend -= divisor;
+        }
+        
+        return answer;
     }
 }
